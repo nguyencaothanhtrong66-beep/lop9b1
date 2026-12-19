@@ -1,0 +1,430 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khoảnh Khắc 9B1</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f3fa;
+    color: #25233b;
+}
+
+header {
+    background: linear-gradient(135deg, #252044, #7049a5);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+}
+
+header h1 {
+    font-size: 42px;
+    margin-bottom: 12px;
+}
+
+header p {
+    font-size: 16px;
+    opacity: 0.9;
+}
+
+nav {
+    background: #30264c;
+    padding: 15px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 0 15px;
+    font-weight: bold;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 30px 18px;
+}
+
+.intro {
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.intro h2 {
+    color: #67469b;
+    margin-bottom: 12px;
+}
+
+.upload-box {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #00000010;
+    margin: 25px 0;
+}
+
+.upload-box h2 {
+    margin-bottom: 18px;
+    color: #67469b;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 12px;
+    margin: 8px 0;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+textarea {
+    resize: vertical;
+    min-height: 80px;
+}
+
+button {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    background: #7049a5;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #503477;
+}
+
+.gallery-title {
+    margin: 35px 0 20px;
+    color: #67469b;
+}
+
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.post {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px #00000010;
+}
+
+.post img, .post video {
+    width: 100%;
+    max-height: 350px;
+    object-fit: cover;
+    background: black;
+    display: block;
+}
+
+.post-content {
+    padding: 16px;
+}
+
+.post-content h3 {
+    margin-bottom: 8px;
+    color: #67469b;
+}
+
+.post-content p {
+    margin-bottom: 10px;
+    overflow-wrap: anywhere;
+}
+
+.post-content small {
+    color: #888;
+}
+
+.delete-btn {
+    background: #d94b61;
+    margin-top: 12px;
+}
+
+.empty {
+    text-align: center;
+    color: #888;
+    padding: 35px 10px;
+    grid-column: 1 / -1;
+}
+
+footer {
+    background: #30264c;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 50px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 30px;
+    }
+
+    nav a {
+        margin: 0 7px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header id="home">
+    <h1>✦ KHOẢNH KHẮC 9B1 ✦</h1>
+    <p>Nơi lưu giữ thanh xuân và những kỷ niệm không thể quên!</p>
+</header>
+
+<nav>
+    <a href="#home">Trang chủ</a>
+    <a href="#upload">Đăng bài</a>
+    <a href="#gallery">Kỷ niệm</a>
+</nav>
+
+<div class="container">
+
+    <section class="intro">
+        <h2>Chào mừng đến với gia đình 9B1!</h2>
+        <p>
+            Mỗi bức ảnh là một câu chuyện,
+            mỗi video là một kỷ niệm.
+            Hãy cùng nhau lưu giữ những tháng ngày tuyệt đẹp nhé!
+        </p>
+    </section>
+
+    <section class="upload-box" id="upload">
+        <h2>📤 Chia sẻ kỷ niệm</h2>
+
+        <input type="text" id="title"
+               placeholder="Tiêu đề bài đăng...">
+
+        <textarea id="caption"
+                  placeholder="Viết đôi lời về kỷ niệm này..."></textarea>
+
+        <input type="file" id="media"
+               accept="image/*,video/*" multiple>
+
+        <p style="color:#888;font-size:13px;margin:8px 0 15px">
+            Có thể chọn nhiều hình ảnh hoặc video cùng lúc.
+        </p>
+
+        <button onclick="uploadPost()">
+            Đăng kỷ niệm ❤️
+        </button>
+    </section>
+
+    <section id="gallery">
+        <h2 class="gallery-title">📸 Album kỷ niệm 9B1</h2>
+        <div class="gallery" id="galleryList">
+            <div class="empty">Đang tải kỷ niệm...</div>
+        </div>
+    </section>
+
+</div>
+
+<footer>
+    <h3>✦ TẬP THỂ LỚP 9B1 ✦</h3>
+    <p>Thanh xuân có nhau – Kỷ niệm mãi còn.</p>
+    <p>© 2026 | Khoảnh Khắc 9B1</p>
+</footer>
+
+<script>
+const DB_NAME = "KyNiem9B1";
+const STORE_NAME = "posts";
+
+let db;
+
+function openDatabase() {
+    return new Promise((resolve, reject) => {
+        const request = indexedDB.open(DB_NAME, 1);
+
+        request.onupgradeneeded = function(event) {
+            const database = event.target.result;
+
+            if (!database.objectStoreNames.contains(STORE_NAME)) {
+                database.createObjectStore(STORE_NAME, {
+                    keyPath: "id",
+                    autoIncrement: true
+                });
+            }
+        };
+
+        request.onsuccess = function(event) {
+            db = event.target.result;
+            resolve();
+        };
+
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function getPosts() {
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(STORE_NAME, "readonly");
+        const request = transaction.objectStore(STORE_NAME).getAll();
+
+        request.onsuccess = () => resolve(request.result);
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function savePost(post) {
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(STORE_NAME, "readwrite");
+        const request = transaction.objectStore(STORE_NAME).add(post);
+
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+    });
+}
+
+function deletePost(id) {
+    return new Promise((resolve, reject) => {
+        const transaction = db.transaction(STORE_NAME, "readwrite");
+        const request = transaction.objectStore(STORE_NAME).delete(id);
+
+        request.onsuccess = () => resolve();
+        request.onerror = () => reject(request.error);
+    });
+}
+
+async function uploadPost() {
+    const title = document.getElementById("title").value.trim();
+    const caption = document.getElementById("caption").value.trim();
+    const files = document.getElementById("media").files;
+
+    if (!files.length) {
+        alert("Hãy chọn hình ảnh hoặc video!");
+        return;
+    }
+
+    try {
+        for (const file of files) {
+            if (!file.type.startsWith("image/") &&
+                !file.type.startsWith("video/")) {
+                continue;
+            }
+
+            const post = {
+                title: title || "Kỷ niệm 9B1",
+                caption: caption,
+                file: file,
+                type: file.type.startsWith("video/")
+                    ? "video" : "image",
+                date: new Date().toLocaleString("vi-VN")
+            };
+
+            await savePost(post);
+        }
+
+        document.getElementById("title").value = "";
+        document.getElementById("caption").value = "";
+        document.getElementById("media").value = "";
+
+        await showPosts();
+        alert("Đã lưu kỷ niệm thành công! ❤️");
+
+    } catch (error) {
+        alert("Không thể lưu tệp. Bộ nhớ trình duyệt có thể đã đầy.");
+        console.error(error);
+    }
+}
+
+async function removePost(id) {
+    if (!confirm("Bạn có chắc muốn xóa kỷ niệm này?")) return;
+
+    try {
+        await deletePost(id);
+        await showPosts();
+    } catch (error) {
+        alert("Không thể xóa bài đăng.");
+    }
+}
+
+async function showPosts() {
+    const gallery = document.getElementById("galleryList");
+    const posts = await getPosts();
+
+    gallery.innerHTML = "";
+
+    if (!posts.length) {
+        gallery.innerHTML =
+            '<div class="empty">Chưa có kỷ niệm nào. Hãy đăng bài đầu tiên nhé! 💜</div>';
+        return;
+    }
+
+    posts.sort((a, b) => b.id - a.id);
+
+    posts.forEach(post => {
+        const card = document.createElement("article");
+        card.className = "post";
+
+        const url = URL.createObjectURL(post.file);
+
+        const media = document.createElement(
+            post.type === "video" ? "video" : "img"
+        );
+
+        media.src = url;
+
+        if (post.type === "video") {
+            media.controls = true;
+            media.preload = "metadata";
+            media.playsInline = true;
+        } else {
+            media.alt = "Kỷ niệm lớp 9B1";
+            media.loading = "lazy";
+        }
+
+        const content = document.createElement("div");
+        content.className = "post-content";
+
+        const heading = document.createElement("h3");
+        heading.textContent = post.title;
+
+        const description = document.createElement("p");
+        description.textContent = post.caption;
+
+        const date = document.createElement("small");
+        date.textContent = "📅 " + post.date;
+
+        const button = document.createElement("button");
+        button.className = "delete-btn";
+        button.textContent = "Xóa bài đăng";
+        button.onclick = () => removePost(post.id);
+
+        content.append(heading, description, date, button);
+        card.append(media, content);
+        gallery.appendChild(card);
+    });
+}
+
+openDatabase()
+    .then(showPosts)
+    .catch(error => {
+        document.getElementById("galleryList").textContent =
+            "Trình duyệt không hỗ trợ hoặc không thể mở bộ nhớ lưu trữ.";
+        console.error(error);
+    });
+</script>
+
+</body>
+</html>
